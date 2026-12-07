@@ -1,0 +1,14 @@
+version: 999.20261207.4-sylinko
+lowerVersion: 999.20261207.4-sylinko
+source:
+  repository: Sylinko/MessagePack-CSharp
+  commit: 424b64740ebd08ac93feeb413a3285a18327afb1
+  tag: nuget/MessagePack-CSharp/999.20261207.4-sylinko
+  workflowRun: https://github.com/Sylinko/MessagePack-CSharp/actions/runs/47814841253
+artifacts:
+  nupkg:
+    url: https://github.com/Sylinko/MessagePack-CSharp/releases/download/nuget%2FMessagePack-CSharp%2F999.20261207.4-sylinko/MessagePack.999.20261207.4-sylinko.nupkg
+    sha256: ccceb7cf4750a4019546d14e5c7e2bccd1406bf788d5d3652f28a155cba34883
+  snupkg:
+    url: https://github.com/Sylinko/MessagePack-CSharp/releases/download/nuget%2FMessagePack-CSharp%2F999.20261207.4-sylinko/MessagePack.999.20261207.4-sylinko.snupkg
+    sha256: e27c92d404a0990a95e1c96e4cc70c8f7074cfd1ba469f438baad112ce1a10e1
