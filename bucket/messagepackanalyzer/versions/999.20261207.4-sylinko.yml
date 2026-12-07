@@ -1,0 +1,11 @@
+version: 999.20261207.4-sylinko
+lowerVersion: 999.20261207.4-sylinko
+source:
+  repository: Sylinko/MessagePack-CSharp
+  commit: 424b64740ebd08ac93feeb413a3285a18327afb1
+  tag: nuget/MessagePack-CSharp/999.20261207.4-sylinko
+  workflowRun: https://github.com/Sylinko/MessagePack-CSharp/actions/runs/47814841253
+artifacts:
+  nupkg:
+    url: https://github.com/Sylinko/MessagePack-CSharp/releases/download/nuget%2FMessagePack-CSharp%2F999.20261207.4-sylinko/MessagePackAnalyzer.999.20261207.4-sylinko.nupkg
+    sha256: 83abcf9348a0f58360047ba18c8ddf3d5044a8fb2f2f1dc58cea047130dd88f2
