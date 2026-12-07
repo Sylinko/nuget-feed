@@ -1,0 +1,14 @@
+version: 999.20261207.3-sylinko
+lowerVersion: 999.20261207.3-sylinko
+source:
+  repository: Sylinko/Microsoft.ML
+  commit: 1432d111cf4084992c7e656c19d54d92dfd46a0c
+  tag: nuget/Microsoft.ML/999.20261207.3-sylinko
+  workflowRun: https://github.com/Sylinko/Microsoft.ML/actions/runs/47814897100
+artifacts:
+  nupkg:
+    url: https://github.com/Sylinko/Microsoft.ML/releases/download/nuget%2FMicrosoft.ML%2F999.20261207.3-sylinko/Microsoft.ML.Tokenizers.Data.O200kBase.999.20261207.3-sylinko.nupkg
+    sha256: 22264d5ea87348b120587f008e8be676c4f0572e8afc64b5298798cf02d30e63
+  symbols:
+    url: https://github.com/Sylinko/Microsoft.ML/releases/download/nuget%2FMicrosoft.ML%2F999.20261207.3-sylinko/Microsoft.ML.Tokenizers.Data.O200kBase.999.20261207.3-sylinko.symbols.nupkg
+    sha256: 50b70d8f6f1564976c16c1c4d3f763eaa731d38369d25c60c066b10b73cd6784
