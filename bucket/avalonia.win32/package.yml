@@ -1,0 +1,9 @@
+id: Avalonia.Win32
+lowerId: avalonia.win32
+
+source:
+  repository: Sylinko/Avalonia
+
+policy:
+  requireSylinkoPrefix: false
+  allowOriginalPackageId: true
