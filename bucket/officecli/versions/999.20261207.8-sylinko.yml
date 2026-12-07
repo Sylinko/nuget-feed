@@ -1,0 +1,14 @@
+version: 999.20261207.8-sylinko
+lowerVersion: 999.20261207.8-sylinko
+source:
+  repository: Sylinko/OfficeCLI
+  commit: ade3f39aa5ec496d629c847434a85c7aa607f977
+  tag: nuget/OfficeCLI/999.20261207.8-sylinko
+  workflowRun: https://github.com/Sylinko/OfficeCLI/actions/runs/47814869647
+artifacts:
+  nupkg:
+    url: https://github.com/Sylinko/OfficeCLI/releases/download/nuget%2FOfficeCLI%2F999.20261207.8-sylinko/OfficeCLI.999.20261207.8-sylinko.nupkg
+    sha256: 11a67643a40c273f993409aa37cb16028bacd73c3ff48a0e2c5c594645e9ee64
+  snupkg:
+    url: https://github.com/Sylinko/OfficeCLI/releases/download/nuget%2FOfficeCLI%2F999.20261207.8-sylinko/OfficeCLI.999.20261207.8-sylinko.snupkg
+    sha256: 3f02d9a945a72dc7c8c8edbe81d5a4811624b31d2a264b061860e8b49675f8e7
