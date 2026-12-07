@@ -107,9 +107,30 @@ Inside the producer's publishing job, after packing:
     artifacts-directory: artifacts
 ```
 
-`steps.version.outputs.version` represents a producer-defined step; the shared action does not calculate versions. Use the maintained `v1` action reference, or pin a reviewed commit SHA. Changes to `main` do not automatically update consumers pinned to `v1` or a SHA.
+Before packing, use the shared version action:
 
-Our date-based producer convention is `999.YYYYMMDD.<CI-run-number>`. It is a producer policy, not a requirement to rename older feed versions. Existing versions such as `6.0.0` remain valid. A new publication needs a new version; keep release assets for published versions unchanged.
+```yaml
+# The version-generation job needs: permissions: { contents: read, actions: read }
+- uses: Sylinko/nuget-feed/version@v1
+  id: version
+# Pass steps.version.outputs.version as PackageVersion when packing.
+```
+
+The default is `999.YYYYMMDD.RUN_NUMBER-sylinko`, using the calling workflow's
+original creation time in UTC and its run number. Jobs and reruns share one
+identity. Keep one publishing workflow per package. These are NuGet prerelease
+versions; consumers should pin the complete version. The suffix remains part
+of NuGet's global cache key, unlike `+build-metadata`.
+
+For packages tied to an upstream version, pass `version: 12.2.1.999-sylinko.1`.
+The action validates this explicit identity without querying the run date.
+Increment `sylinko.N` for each changed release of the same upstream baseline.
+Keep assembly/file versions independent of the package version.
+
+Version generation happens **before packing**. The publishing action never
+rewrites package versions. Existing feed versions remain valid and immutable.
+Use the maintained `v1` action reference, or pin a reviewed commit SHA; changes
+to `main` alone do not update action references.
 
 New publications accept standard NuGet versions (1 to 4 numeric components, optional prerelease labels and build metadata). Version identities ignore build metadata, trailing zero revision components (when the 4th segment is `0`), and prerelease casing—for example `12.2.0.0` normalizes to `12.2.0` while `12.2.0.1` normalizes to `12.2.0.1`, and `1.0.0+one` and `1.0.0+two` cannot be published as separate packages. Dependency ranges remain NuGet strings and are never evaluated with npm range rules.
 

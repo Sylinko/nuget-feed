@@ -25,6 +25,10 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      - name: Check package version generation
+        shell: pwsh
+        run: ./version/Test-PackageVersion.ps1
+
       - run: pnpm validate
 
       - run: pnpm typecheck
