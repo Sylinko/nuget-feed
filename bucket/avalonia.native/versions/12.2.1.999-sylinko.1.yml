@@ -1,0 +1,14 @@
+version: 12.2.1.999-sylinko.1
+lowerVersion: 12.2.1.999-sylinko.1
+source:
+  repository: Sylinko/Avalonia
+  commit: c5363164b82a98e55f96982332a2823b3f29d3af
+  tag: nuget/avalonia-fork/12.2.1.999-sylinko.1
+  workflowRun: https://github.com/Sylinko/Avalonia/actions/runs/47815256432
+artifacts:
+  nupkg:
+    url: https://github.com/Sylinko/Avalonia/releases/download/nuget%2Favalonia-fork%2F12.2.1.999-sylinko.1/Avalonia.Native.12.2.1.999-sylinko.1.nupkg
+    sha256: 2303469e399f38a0f1245ca98702b28ca9569b301a710abd1ac8f79328610312
+  snupkg:
+    url: https://github.com/Sylinko/Avalonia/releases/download/nuget%2Favalonia-fork%2F12.2.1.999-sylinko.1/Avalonia.Native.12.2.1.999-sylinko.1.snupkg
+    sha256: a733392b973f40d2cc583031cfe02ee563edc0840f323141a0a473a968b7620a
