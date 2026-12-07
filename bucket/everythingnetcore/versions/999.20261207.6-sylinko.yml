@@ -1,0 +1,11 @@
+version: 999.20261207.6-sylinko
+lowerVersion: 999.20261207.6-sylinko
+source:
+  repository: Sylinko/EverythingNetCore
+  commit: fd5d463e7d98a484f9af799fd7a2c6254de3dec9
+  tag: nuget/EverythingNetCore/999.20261207.6-sylinko
+  workflowRun: https://github.com/Sylinko/EverythingNetCore/actions/runs/47814813382
+artifacts:
+  nupkg:
+    url: https://github.com/Sylinko/EverythingNetCore/releases/download/nuget%2FEverythingNetCore%2F999.20261207.6-sylinko/EverythingNetCore.999.20261207.6-sylinko.nupkg
+    sha256: 00997d6e900970519c9ea6836fcbaffcb508389fb16bf69cd8ac501cc9256868
