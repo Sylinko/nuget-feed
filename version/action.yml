@@ -1,10 +1,7 @@
 name: Generate Sylinko package version
-description: Generate a rerun-stable date version, or validate an explicit upstream-aligned fork version before packing.
+description: Generate 999.YYYYMMDD.RUN_NUMBER-sylinko from the original workflow run before packing.
 
 inputs:
-  version:
-    description: Explicit upstream-aligned version, such as 12.2.1.999-sylinko.1. Leave empty for 999.YYYYMMDD.RUN_NUMBER-sylinko.
-    required: false
   token:
     description: Token with actions read permission to read the original workflow run creation time.
     required: false
@@ -22,17 +19,11 @@ runs:
       shell: pwsh
       env:
         GH_TOKEN: ${{ inputs.token }}
-        EXPLICIT_VERSION: ${{ inputs.version }}
         VERSION_ACTION_PATH: ${{ github.action_path }}
       run: |
         $ErrorActionPreference = 'Stop'
-        $arguments = @{ Version = $env:EXPLICIT_VERSION }
-        if ([string]::IsNullOrEmpty($env:EXPLICIT_VERSION)) {
-          $createdAt = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID" --jq .created_at
-          if ($LASTEXITCODE -ne 0) { throw 'Cannot read the original workflow run creation time.' }
-          $arguments.RunCreatedAt = [DateTimeOffset]::Parse($createdAt)
-          $arguments.RunNumber = [int]$env:GITHUB_RUN_NUMBER
-        }
-        $version = & "$env:VERSION_ACTION_PATH/Get-PackageVersion.ps1" @arguments
+        $createdAt = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID" --jq .created_at
+        if ($LASTEXITCODE -ne 0) { throw 'Cannot read the original workflow run creation time.' }
+        $version = & "$env:VERSION_ACTION_PATH/Get-PackageVersion.ps1" -RunCreatedAt $createdAt -RunNumber $env:GITHUB_RUN_NUMBER
         "version=$version" >> $env:GITHUB_OUTPUT
         "NuGet package version: **$version**." >> $env:GITHUB_STEP_SUMMARY

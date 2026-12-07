@@ -122,10 +122,9 @@ identity. Keep one publishing workflow per package. These are NuGet prerelease
 versions; consumers should pin the complete version. The suffix remains part
 of NuGet's global cache key, unlike `+build-metadata`.
 
-For packages tied to an upstream version, pass `version: 12.2.1.999-sylinko.1`.
-The action validates this explicit identity without querying the run date.
-Increment `sylinko.N` for each changed release of the same upstream baseline.
-Keep assembly/file versions independent of the package version.
+Producers that need upstream-aligned versions own that policy in their own
+repository and do not call the date-version action. Keep assembly/file versions
+independent of the package version.
 
 Version generation happens **before packing**. The publishing action never
 rewrites package versions. Existing feed versions remain valid and immutable.
