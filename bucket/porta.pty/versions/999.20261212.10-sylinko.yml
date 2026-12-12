@@ -1,0 +1,11 @@
+version: 999.20261212.10-sylinko
+lowerVersion: 999.20261212.10-sylinko
+source:
+  repository: Sylinko/Porta.Pty
+  commit: 16435ae50d56f63ba05bf071993cc06710a04d8e
+  tag: nuget/Porta.Pty/999.20261212.10-sylinko
+  workflowRun: https://github.com/Sylinko/Porta.Pty/actions/runs/49002378195
+artifacts:
+  nupkg:
+    url: https://github.com/Sylinko/Porta.Pty/releases/download/nuget%2FPorta.Pty%2F999.20261212.10-sylinko/Porta.Pty.999.20261212.10-sylinko.nupkg
+    sha256: 49bd366c276ceceacf9b90d21a633901d517be2149ba1ede34c30d96957d00cc
